@@ -1,0 +1,633 @@
+:root {
+    --accent: #ffffff;
+    --accent-dim: #a0a0a0;
+    --glass-bg: rgba(12, 12, 16, 0.7);
+    --glass-bg-solid: rgba(8, 8, 12, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --text-main: #ffffff;
+    --text-muted: #b8b8b8;
+    --header-height: 64px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    background: #050508;
+    color: var(--text-main);
+    line-height: 1.65;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-weight: 400;
+    font-size: 16px;
+}
+
+/* Відступник, який тримає місце для фіксованої шапки */
+.header-spacer {
+    height: 100px;
+    width: 100%;
+    background: transparent;
+}
+
+/* Шапка - тепер майже на всю ширину, але з невеликими відступами */
+header {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 1600px;
+    background: rgba(8, 8, 12, 0.92);
+    backdrop-filter: blur(16px);
+    border-radius: 60px;
+    border: 1px solid var(--glass-border);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Клас для прихованої шапки */
+header.header-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(-30px);
+}
+
+.header-container {
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #888;
+    font-weight: 500;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+.main-menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 8px;
+}
+
+.main-menu > li > a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: 0.2s;
+    padding: 8px 20px;
+    border-radius: 40px;
+    font-family: 'Montserrat', sans-serif;
+    white-space: nowrap;
+}
+
+.main-menu > li > a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.nav-link.active {
+    color: #ffffff !important;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Роздільники між пунктами меню - тоненька рисочка */
+.separator {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    margin: 0 12px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: blur(12px);
+    list-style: none;
+    min-width: 260px;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 10px 0;
+    margin-top: 12px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown:hover .submenu {
+    display: block;
+}
+
+.submenu li a {
+    text-decoration: none;
+    color: var(--text-muted);
+    display: block;
+    padding: 10px 24px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    transition: 0.2s;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.submenu li a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+
+/* Основний контент */
+main {
+    padding: 0 5% 80px;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.page-section {
+    display: none;
+    animation: fadeIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.page-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== ГОЛОВНА СТОРІНКА ========== */
+.hero-split {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    min-height: 60vh;
+    margin-bottom: 60px;
+}
+
+.hero-left {
+    flex: 1;
+}
+
+.hero-left h1 {
+    font-size: 3.5rem;
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    margin-bottom: 28px;
+    color: #ffffff;
+    line-height: 1.2;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.hero-text p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    font-weight: 400;
+}
+
+.hero-text p:last-child {
+    margin-bottom: 0;
+}
+
+.highlight {
+    color: #e0e0e0;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+.hero-right {
+    flex: 0.9;
+    height: 450px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Літаючі фігури */
+.floating-shapes {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.shape {
+    position: absolute;
+    background: rgba(25, 25, 35, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+    width: 130px;
+    height: 130px;
+    top: 5%;
+    left: 20%;
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    width: 85px;
+    height: 85px;
+    bottom: 15%;
+    right: 20%;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation-delay: 1s;
+}
+
+.shape-3 {
+    width: 55px;
+    height: 55px;
+    top: 55%;
+    left: 0%;
+    border-radius: 50%;
+    background: rgba(30, 30, 45, 0.55);
+    animation-delay: 2s;
+}
+
+.shape-4 {
+    width: 110px;
+    height: 110px;
+    bottom: 5%;
+    left: 35%;
+    border-radius: 40% 60% 60% 40% / 40% 50% 50% 60%;
+    animation-delay: 0.5s;
+}
+
+.shape-5 {
+    width: 70px;
+    height: 70px;
+    top: 25%;
+    right: 5%;
+    border-radius: 50%;
+    background: rgba(28, 28, 42, 0.5);
+    animation-delay: 2.5s;
+}
+
+.shape-6 {
+    width: 50px;
+    height: 50px;
+    top: 75%;
+    right: 40%;
+    border-radius: 30% 70% 50% 50% / 30% 40% 60% 70%;
+    animation-delay: 1.5s;
+}
+
+.shape-7 {
+    width: 95px;
+    height: 95px;
+    top: 10%;
+    right: 45%;
+    border-radius: 50%;
+    background: rgba(32, 32, 48, 0.48);
+    animation-delay: 3s;
+}
+
+.shape-8 {
+    width: 45px;
+    height: 45px;
+    bottom: 45%;
+    left: 10%;
+    border-radius: 50%;
+    animation-delay: 0.8s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-22px) rotate(6deg);
+    }
+    100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+}
+
+.shape-1, .shape-4, .shape-7 {
+    animation-duration: 8s;
+}
+
+.shape-2, .shape-5, .shape-8 {
+    animation-duration: 7s;
+}
+
+.shape-3, .shape-6 {
+    animation-duration: 9s;
+}
+
+/* Відео */
+.video-wrapper {
+    aspect-ratio: 16 / 9;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    margin-top: 40px;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Інші секції */
+h2 {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    border-left: 4px solid #ffffff;
+    padding-left: 22px;
+    letter-spacing: -0.8px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #ececec;
+    letter-spacing: -0.5px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Glassmorphism картки */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 32px;
+    margin-bottom: 32px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+.glass-card:hover {
+    background: var(--glass-bg-solid);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+}
+
+.card-content {
+    display: flex;
+    gap: 45px;
+    padding: 42px;
+    align-items: center;
+}
+
+.card-text {
+    flex: 1.4;
+}
+
+.card-text p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-weight: 400;
+}
+
+.card-text p:last-of-type {
+    margin-bottom: 0;
+}
+
+.card-text .highlight {
+    color: #d4d4d4;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+}
+
+.card-image {
+    flex: 0.7;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #0a0a0e;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--glass-border);
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.glass-card:hover .card-image img {
+    transform: scale(1.02);
+}
+
+.source {
+    display: inline-block;
+    margin-top: 18px;
+    color: #777;
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 400;
+    transition: color 0.2s;
+    letter-spacing: 0.2px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.source:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--glass-border);
+    margin-top: 40px;
+    color: #555;
+    font-size: 0.75rem;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+}
+
+/* Адаптивність */
+@media (max-width: 850px) {
+    .header-spacer {
+        height: 120px;
+    }
+    
+    header {
+        width: calc(100% - 30px);
+        border-radius: 40px;
+    }
+    
+    .header-container {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 20px;
+    }
+    
+    .main-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+    
+    .separator {
+        display: none;
+    }
+    
+    .main-menu > li > a {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+    
+    .submenu {
+        position: static;
+        transform: none;
+        display: none;
+        margin-top: 6px;
+    }
+    
+    .dropdown:hover .submenu {
+        display: block;
+    }
+}
+
+@media (max-width: 950px) {
+    .hero-split {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    .hero-left h1 {
+        font-size: 2.6rem;
+        text-align: center;
+    }
+    
+    .hero-text p {
+        text-align: center;
+    }
+    
+    .hero-right {
+        height: 320px;
+        width: 100%;
+    }
+    
+    .card-content {
+        flex-direction: column;
+        padding: 32px;
+        gap: 28px;
+    }
+    
+    .card-image {
+        width: 65%;
+        max-width: 260px;
+    }
+    
+    .card-text {
+        order: 1;
+    }
+    
+    .card-image {
+        order: 0;
+    }
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-spacer {
+        height: 140px;
+    }
+    
+    header {
+        width: calc(100% - 20px);
+        border-radius: 30px;
+    }
+    
+    .hero-left h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-left p {
+        font-size: 0.9rem;
+    }
+    
+    .hero-right {
+        height: 260px;
+    }
+    
+    .shape-1, .shape-4, .shape-7 {
+        transform: scale(0.7);
+    }
+    
+    .shape-2, .shape-5, .shape-8 {
+        transform: scale(0.6);
+    }
+    
+    .shape-3, .shape-6 {
+        transform: scale(0.55);
+    }
+    
+    .card-content {
+        padding: 22px;
+    }
+    
+    h3 {
+        font-size: 1.3rem;
+    }
+    
+    .card-image {
+        width: 85%;
+    }
+}
